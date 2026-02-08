@@ -1,0 +1,31 @@
+﻿@model List<BT_Buoi4.Models.Todo>
+
+<h2>DANH SÁCH CÔNG VIỆC</h2>
+
+<a asp-action="Create">Tạo mới công việc</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Mã công việc</th>
+        <th>Tên công việc</th>
+        <th>Trạng thái hoàn thành</th>
+        <th>Hành động</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Name</td>
+            <td>
+                <input type="checkbox" checked="@item.IsCompleted" disabled />
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Chi tiết</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id"
+                   onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>
